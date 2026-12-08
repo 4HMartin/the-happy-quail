@@ -6,6 +6,8 @@ import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import Logo from "./logo";
 import Link from "next/link";
 import {slides} from "@/lib/slides";
+import { MapPin } from "lucide-react";
+import OpenTableWidget from "@/components/OpenTableWidget";
 
 const container: Variants = {
     hidden: {},
@@ -13,7 +15,7 @@ const container: Variants = {
 };
 const item: Variants = {
     hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+    show: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut", delay: 1.2 } },
 };
 
 export default function BrandPanel({ index }: { index: number }) {
@@ -54,7 +56,7 @@ export default function BrandPanel({ index }: { index: number }) {
                 variants={container}
                 initial="hidden"
                 animate="show"
-                className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 px-6 py-12 text-center"
+                className="relative z-10 flex flex-1 flex-col items-center justify-center gap-8 px-6 pb-12 text-center"
             >
                 <motion.h2 variants={item} className="text-2xl font-semibold sm:text-3xl">
                     Coming soon
@@ -64,17 +66,38 @@ export default function BrandPanel({ index }: { index: number }) {
                     <Logo />
                 </motion.div>
 
-                <motion.div variants={item}>
-                    <p className="max-w-sm text-sm text-white/90 mb-6">
-                        Opening from <strong>19.10.26</strong> for breakfast and lunch Monday to Friday - further hours and days coming by December.
-                    </p>
-                    <p className="max-w-sm text-sm text-white/90">
-                        Our website is also in development but for now please send us an email to
-                        <Link href="mailto:coocoo@thehappyquail.co.uk" aria-label="The Happy Quail email" className="font-bold">
-                            {' '}coocoo@thehappyquail.co.uk{' '}
-                        </Link>
-                        for any enquiries.
-                    </p>
+                <motion.div variants={item} className={"flex items-start justify-center gap-5"}>
+                    {/* Open Table Widget */}
+                    <OpenTableWidget />
+
+                    <div className={"flex flex-col justify-between h-[265px] border rounded-sm px-4"}>
+                        <p className={"max-w-sm text-lg text-white/90 mt-4"}>
+                            Fill out the form to find a table and make a reservation, or call us at:
+                        </p>
+                        <div>
+                            <Phone className="size-3.5 inline" />
+                            <Link href={"tel:+441952913561"} aria-label="tel:+441952913561" className={"font-bold"}>{' '}+44 1952 913 561</Link>
+                        </div>
+                        <div>
+                            <div className="inline-block w-4 h-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="whatsapp"><g strokeLinecap="round" strokeLinejoin="round"><path d="M12 .5a11.5 11.5 0 0 0-9.54 17.92L.5 23.5l5.23-1.87A11.5 11.5 0 1 0 12 .5Z" fill="none" stroke="#ffffff"></path><path d="M9.5 14.5c1.3 1.3 4.17 3 5.5 3a2.53 2.53 0 0 0 2.5-2v-1s-1.23-.6-2-1-2 1-2 1A6.52 6.52 0 0 1 11 13a6.52 6.52 0 0 1-1.5-2.5s1.4-1.23 1-2-1-2-1-2h-1a2.53 2.53 0 0 0-2 2.5c0 1.33 1.7 4.2 3 5.5Z" fill="none" stroke="#ffffff"></path></g></svg>
+                            </div>
+                            <Link href={"tel:+441952913561"} aria-label="tel:+441952913561" className={"font-bold"}>{' '}07 886 276 509</Link>
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <MapPin width={18}/>
+                            <p className="font-serif text-[10px] tracking-widest sm:text-lg flex gap-1">
+                                Sundew Court · Newport · TF10 7WG
+                            </p>
+                        </div>
+                        <p className="max-w-sm text-sm text-white/90 mb-4">
+                            Our website is also in development but for now please send us an email to
+                            <Link href="mailto:coocoo@thehappyquail.co.uk" aria-label="The Happy Quail email" className="font-bold">
+                                {' '}coocoo@thehappyquail.co.uk{' '}
+                            </Link>
+                            for any enquiries.
+                        </p>
+                    </div>
                 </motion.div>
 
                 <motion.div variants={item} className="flex gap-4">
