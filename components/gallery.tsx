@@ -44,7 +44,7 @@ export default function Gallery({ index, dir, paginate, goTo }: GalleryProps) {
 
             {/* header strip */}
             <header
-                className="absolute inset-x-0 top-0 z-10 flex h-16 items-center border-b border-white/20 px-6 text-sm">
+                className="absolute inset-x-0 top-0 z-10 flex h-16 items-center justify-center lg:justify-start border-b border-white/20 px-6 text-sm">
                 <span className="flex items-center gap-2">
                   <MapPin className="size-3.5"/> Sundew Court · Newport · TF10 7WG
                 </span>

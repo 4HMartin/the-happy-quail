@@ -44,7 +44,7 @@ export default function BrandPanel({ index }: { index: number }) {
             <div className="absolute inset-0 bg-black/45" />
 
             {/* header strip */}
-            <header className="relative z-10 flex h-16 items-center justify-end border-b border-white/20 px-6 text-sm">
+            <header className="relative z-10 flex h-16 items-center justify-center lg:justify-start border-b border-white/20 px-6 text-sm">
                 <Link href="tel:+441952913561" className="flex items-center gap-2 hover:text-white/80">
                     <Phone className="size-3.5" /> +44 1952 913 561
                     {/*<Phone className="size-3.5" /> 07495 313 711*/}
@@ -56,9 +56,9 @@ export default function BrandPanel({ index }: { index: number }) {
                 variants={container}
                 initial="hidden"
                 animate="show"
-                className="relative z-10 flex flex-1 flex-col items-center justify-center gap-8 px-6 pb-12 text-center"
+                className="relative z-10 max-w-[100vw] flex flex-1 flex-col items-center justify-center gap-8 px-6 pb-12 text-center"
             >
-                <motion.h2 variants={item} className="text-2xl font-semibold sm:text-3xl">
+                <motion.h2 variants={item} className="mt-8 md:mt-0 text-2xl font-semibold sm:text-3xl">
                     Coming soon
                 </motion.h2>
 
@@ -66,11 +66,11 @@ export default function BrandPanel({ index }: { index: number }) {
                     <Logo />
                 </motion.div>
 
-                <motion.div variants={item} className={"flex items-start justify-center gap-5"}>
+                <motion.div variants={item} className={"flex flex-col md:flex-row items-center md:items-start justify-center gap-5"}>
                     {/* Open Table Widget */}
                     <OpenTableWidget />
 
-                    <div className={"flex flex-col justify-between h-[265px] border rounded-sm px-4"}>
+                    <div className={"flex flex-col justify-between h-66.25 border rounded-sm px-4"}>
                         <p className={"max-w-sm text-lg text-white/90 mt-4"}>
                             Fill out the form to find a table and make a reservation, or call us at:
                         </p>
